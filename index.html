@@ -76,22 +76,139 @@
     }
 
     /* lets the "hidden" attribute work */
-    .info-modal {
+
+    /* info pop-up: green header bar + white body with numbered steps */
+    .modal.info-modal {
       position: relative;
-      max-height: 85vh;
+      max-width: 900px;
+      max-height: 88vh;
       overflow-y: auto;
+      padding: 0;
+      background: #fff;
+      border-radius: 16px;
+      font-family: var(--font-body);
     }
 
     .info-close {
       position: absolute;
-      top: 10px;
+      top: 12px;
       right: 14px;
+      z-index: 1;
+      width: 36px;
+      height: 36px;
       border: 0;
+      border-radius: 50%;
       background: none;
-      font-size: 1.8rem;
+      font-size: 2rem;
       line-height: 1;
-      color: var(--ink);
+      color: #fff;
       cursor: pointer;
+    }
+
+    .info-close:hover {
+      background: rgba(255, 255, 255, .12);
+    }
+
+    .info-head {
+      background: var(--bg);
+      color: #fff;
+      padding: 20px 24px 18px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .info-eyebrow {
+      margin: 0 0 4px;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .info-modal .info-head h3 {
+      margin: 0;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      line-height: 1.15;
+    }
+
+    .info-meta {
+      flex-shrink: 0;
+      font-size: .85rem;
+      font-weight: 700;
+    }
+
+    .info-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 24px 36px;
+      padding: 22px 24px 28px;
+      color: var(--ink);
+    }
+
+    .info-modal .info-body p {
+      margin: 0 0 18px;
+      line-height: 1.55;
+    }
+
+    .info-steps {
+      list-style: none;
+      counter-reset: step;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 18px;
+    }
+
+    .info-steps li {
+      counter-increment: step;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      line-height: 1.55;
+    }
+
+    .info-steps li::before {
+      content: counter(step);
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg);
+      color: #fff;
+      font-size: .85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .info-note {
+      align-self: start;
+      background: #e4eee6;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: .8rem;
+      line-height: 1.5;
+    }
+
+    .info-note p:last-child {
+      margin: 0 !important;
+    }
+
+    @media (max-width: 760px) {
+      .info-body {
+        grid-template-columns: 1fr;
+      }
+
+      .info-head {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-right: 56px;
+      }
     }
 
     header {
@@ -201,6 +318,12 @@
     .food h2 {
       margin: 14px 0 6px;
       font-size: 1.2rem;
+    }
+
+    .food p.portion {
+      margin-bottom: 8px;
+      font-weight: 700;
+      color: var(--ink);
     }
 
     .food p {
@@ -363,6 +486,89 @@
       line-height: 1.6;
     }
 
+    /* answer pop-up: footprint rating of each item, explanation below */
+    .answer-modal {
+      max-width: 600px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .ratings {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 6px 0 0;
+    }
+
+    .rating {
+      background: #fff;
+      border: 2px solid var(--cream-dark);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .rating.winner {
+      border-color: var(--good);
+    }
+
+    .rating-food {
+      font-weight: 700;
+      font-size: .95rem;
+      min-height: 2.6em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .rating-food img {
+      width: 28px;
+      height: 28px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .grade {
+      width: 56px;
+      height: 56px;
+      margin: 10px auto 8px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font: 1.8rem var(--font-title);
+      color: #fff;
+    }
+
+    .grade-A { background: #2e7d32; }
+    .grade-B { background: #7cb342; }
+    .grade-C { background: #e0b100; }
+    .grade-D { background: #ef8a2c; }
+    .grade-E { background: #c4574a; }
+
+    .rating-grams {
+      font-weight: 700;
+    }
+
+    .rating-note {
+      font-size: .78rem;
+      color: #6b7770;
+    }
+
+    .rating-win {
+      margin-top: 8px;
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--good);
+    }
+
+    .modal p.answer-text {
+      margin: 22px 0 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--cream-dark);
+    }
+
     .source {
       margin: 28px auto 0;
       max-width: 700px;
@@ -417,16 +623,54 @@
     <div class="modal info-modal" role="dialog" aria-modal="true">
       <button class="info-close" id="infoClose" aria-label="Close">×</button>
 
-      <!-- ENGLISH TUTORIAL: replace everything inside with your own HTML -->
+      <!-- ENGLISH TUTORIAL -->
       <div data-info-lang="en">
-        <h3>How to play</h3>
-        <p>Your English tutorial text goes here.</p>
+        <div class="info-head">
+          <div>
+            <p class="info-eyebrow">How to play</p>
+            <h3>Planetary Food Duel</h3>
+          </div>
+          <span class="info-meta"><span data-pair-count></span> pairs</span>
+        </div>
+        <div class="info-body">
+          <div>
+            <p><b>Goal:</b> Find out which foods are better for your health and which are kinder to our planet!</p>
+            <ol class="info-steps">
+              <li>Each round shows two foods side by side with a typical portion. The description appears together with the answer.</li>
+              <li>In the 🌱 row, choose which one is better for the planet: left ◀, equal, or right ▶.</li>
+              <li>In the ❤️ row, choose which one is better for your health in the same way.</li>
+              <li>Press Check to see the answer and an explanation. You can reopen this guide anytime with the i button in the top left corner.</li>
+            </ol>
+          </div>
+          <aside class="info-note">
+            <p>Planet = carbon footprint of one typical portion, in classes A–E (A smallest, E largest). Foods in the same class count as equal.</p>
+          </aside>
+        </div>
       </div>
 
-      <!-- CZECH TUTORIAL: replace everything inside with your own HTML -->
+      <!-- CZECH TUTORIAL -->
       <div data-info-lang="cs">
-        <h3>Jak hrát</h3>
-        <p>Sem patří český text návodu.</p>
+        <div class="info-head">
+          <div>
+            <p class="info-eyebrow">Jak hrát</p>
+            <h3>Planetární potravinový souboj</h3>
+          </div>
+          <span class="info-meta"><span data-pair-count></span> dvojic</span>
+        </div>
+        <div class="info-body">
+          <div>
+            <p><b>Cíl:</b> Zjistěte, které potraviny jsou lepší pro vaše zdraví a které jsou šetrnější k naší planetě!</p>
+            <ol class="info-steps">
+              <li>V každém kole uvidíte dvě potraviny vedle sebe s běžnou porcí. Popis se ukáže až se správnou odpovědí.</li>
+              <li>V řádku 🌱 vyberte, která je lepší pro planetu: vlevo ◀, stejné, nebo vpravo ▶.</li>
+              <li>V řádku ❤️ stejně vyberte, která je lepší pro zdraví.</li>
+              <li>Klikněte na Zkontrolovat a uvidíte správnou odpověď s vysvětlením. Tento návod si můžete kdykoliv znovu zobrazit tlačítkem i v levém horním rohu.</li>
+            </ol>
+          </div>
+          <aside class="info-note">
+            <p>Planeta = uhlíková stopa jedné běžné porce ve třídách A–E (A nejmenší, E největší). Potraviny ve stejné třídě se počítají jako stejné.</p>
+          </aside>
+        </div>
       </div>
     </div>
   </div>
@@ -434,26 +678,46 @@
     /* =====================================================================
        3. DATABASE – edit here or load your own .csv with the button at the bottom.
        Columns:
-         name_a, image_a, text_a   -> left item (image = URL / path to a picture, OR an emoji)
-         name_b, image_b, text_b   -> right item
-         name_a_cs, text_a_cs, name_b_cs, text_b_cs  -> optional Czech versions (English is used if empty)
+         name_a, image_a, portion_a, text_a   -> left item (image = URL / path to a picture, OR an emoji)
+         name_b, image_b, portion_b, text_b   -> right item
+           portion = shown during the guess; text = description revealed after Check
+         *_cs columns  -> optional Czech versions (English is used if empty)
+       The same data is kept in food-pairs.csv.
          sustainability / health   -> which item wins: A, B or EQUAL
          explanation (+ explanation_cs) -> text shown in the pop-up after pressing Check
        Texts containing commas must be wrapped in "double quotes".
        ===================================================================== */
-    const DEFAULT_CSV = `name_a,name_a_cs,image_a,text_a,text_a_cs,name_b,name_b_cs,image_b,text_b,text_b_cs,sustainability,health,explanation,explanation_cs
-Beef,Hovězí maso,🥩,"Portion: 125 g. Red meat from cattle, an animal source of protein.","Porce: 125 g. Červené maso z hovězího skotu, živočišný zdroj bílkovin.",Chicken,Kuřecí maso,🍗,"Portion: 125 g. Poultry: lean white meat, an animal source of protein.","Porce: 125 g. Drůbeží maso: libové bílé maso, živočišný zdroj bílkovin.",B,B,"Per portion: Beef – 12,435 g CO₂e (class E), Chicken – 1,234 g (class D). Lower footprint: Chicken. For health, guidelines advise limiting red meat; chicken is leaner and has less saturated fat.","Na porci: Hovězí maso – 12 435 g CO₂e (třída E), Kuřecí maso – 1 234 g (třída D). Nižší stopu má: Kuřecí maso. Pro zdraví se doporučuje omezovat červené maso; kuřecí je libovější a má méně nasycených tuků."
-Milk,Mléko,🥛,"Portion: 250 ml. Dairy drink from cows, with calcium and protein.","Porce: 250 ml (1 hrnek). Mléčný nápoj od krav, zdroj vápníku a bílkovin.",Soy drink,Sójový nápoj,🌱,"Portion: 250 ml. Plant-based drink made from soybeans, a dairy alternative.","Porce: 250 ml (1 hrnek). Rostlinný nápoj ze sóji, alternativa mléka.",B,EQUAL,"Per portion: Milk – 788 g CO₂e (class C), Soy drink – 245 g (class B). Lower footprint: Soy drink. For health they are about equal: milk brings calcium and protein, and fortified soy drinks provide similar nutrients.","Na porci: Mléko – 788 g CO₂e (třída C), Sójový nápoj – 245 g (třída B). Nižší stopu má: Sójový nápoj. Pro zdraví jsou zhruba stejné: mléko dodává vápník a bílkoviny, obohacený sójový nápoj podobné živiny."
-Cheese (Edam),Sýr (eidam),🧀,"Portion: 30 g. Hard dairy product made from milk, rich in protein and salt.","Porce: 30 g (2 plátky). Tvrdý mléčný výrobek, bohatý na bílkoviny a sůl.",Tofu,Tofu,🟨,Portion: 100 g. Plant protein made from soy curd.,Porce: 100 g (1/2 balení). Rostlinná bílkovina vyrobená ze sójového tvarohu.,B,B,"Per portion: Cheese (Edam) – 716 g CO₂e (class C), Tofu – 316 g (class B). Lower footprint: Tofu. For health, tofu gives protein with less saturated fat and salt than cheese.","Na porci: Sýr (eidam) – 716 g CO₂e (třída C), Tofu – 316 g (třída B). Nižší stopu má: Tofu. Pro zdraví tofu dodává bílkoviny s menším množstvím nasycených tuků a soli než sýr."
-Rice (dry),Rýže (suchá),🍚,"Portion: 75 g. Cereal grain grown in flooded fields, a starchy side dish.","Porce: 75 g. Obilovina pěstovaná na zaplavených polích, škrobová příloha.",Pearl barley (dry),Kroupy (suché),🌾,Portion: 75 g. Cereal grain: peeled barley for soups and side dishes.,Porce: 75 g. Obilovina: loupaný ječmen do polévek a příloh.,B,EQUAL,"Per portion: Rice (dry) – 334 g CO₂e (class B), Pearl barley (dry) – 89 g (class A). Lower footprint: Pearl barley (dry). For health they are about equal: both are starchy staples, and barley has only a little more fibre.","Na porci: Rýže (suchá) – 334 g CO₂e (třída B), Kroupy (suché) – 89 g (třída A). Nižší stopu má: Kroupy (suché). Pro zdraví jsou zhruba stejné: obojí jsou škrobové přílohy a kroupy mají jen o něco více vlákniny."
-Potatoes,Brambory,🥔,"Portion: 200 g. Starchy root vegetable, filling and low in fat.","Porce: 200 g (3–4 brambory). Škrobová hlíza, zasytí a má málo tuku.",Frozen chips,Mražené hranolky,🍟,Portion: 150 g. Processed food: cut potatoes pre-fried in oil and frozen.,Porce: 150 g. Zpracované jídlo: krájené brambory předsmažené v oleji a zmražené.,A,A,"Per portion: Potatoes – 92 g CO₂e (class A), Frozen chips – 225 g (class B). Lower footprint: Potatoes. The value for Frozen chips is an estimate. For health, potatoes are filling and low in fat, while frozen chips add oil and salt.","Na porci: Brambory – 92 g CO₂e (třída A), Mražené hranolky – 225 g (třída B). Nižší stopu má: Brambory. Hodnota pro Mražené hranolky je odhad. Pro zdraví jsou brambory zasytí a mají málo tuku, zatímco mražené hranolky přidávají olej a sůl."
-Apple,Jablko,🍎,Portion: 150 g. Fruit rich in fibre and vitamin C.,Porce: 150 g (1 jablko). Ovoce s vlákninou a vitaminem C.,Banana,Banán,🍌,Portion: 120 g. Tropical fruit rich in potassium.,Porce: 120 g (1 banán). Tropické ovoce bohaté na draslík.,EQUAL,EQUAL,"Per portion: Apple – 65 g CO₂e (class A), Banana – 103 g (class A). Both are in the same class, so the footprint counts as equal. For health they are equal: both are fruit with fibre and vitamins.","Na porci: Jablko – 65 g CO₂e (třída A), Banán – 103 g (třída A). Obě položky jsou ve stejné třídě, takže stopa se počítá jako stejná. Pro zdraví jsou stejné: obojí je ovoce s vlákninou a vitaminy."
-"Strawberries, flown in (winter)",Jahody – letecky (zima),🍓,"Portion: 80 g. Soft fruit, here out of season and flown in during winter.","Porce: 80 g (1 hrst). Měkké ovoce, tady mimo sezónu a v zimě dovezené letecky.",Apple,Jablko,🍎,Portion: 150 g. Fruit rich in fibre and vitamin C.,Porce: 150 g (1 jablko). Ovoce s vlákninou a vitaminem C.,B,EQUAL,"Per portion: Strawberries, flown in (winter) – 1,026 g CO₂e (class D), Apple – 65 g (class A). Lower footprint: Apple. For health they are equal: both are fruit rich in vitamins and fibre. The difference is only in how far the fruit travelled.","Na porci: Jahody – letecky (zima) – 1 026 g CO₂e (třída D), Jablko – 65 g (třída A). Nižší stopu má: Jablko. Pro zdraví jsou stejné: obojí je ovoce bohaté na vitaminy a vlákninu. Rozdíl je jen v tom, jak daleko ovoce cestovalo."
-Dark chocolate,Čokoláda (hořká),🍫,"Portion: 25 g. Sweet made from cocoa, with sugar and fat.","Porce: 25 g (4 čtverečky). Sladkost z kakaa, obsahuje cukr a tuk.",Nuts,Ořechy,🥜,"Portion: 30 g. Tree nuts: a snack rich in fats, protein and fibre.","Porce: 30 g (1 hrst). Ořechy: svačina bohatá na tuky, bílkoviny a vlákninu.",B,B,"Per portion: Dark chocolate – 1,166 g CO₂e (class D), Nuts – 13 g (class A). Lower footprint: Nuts. For health, nuts offer unsaturated fats, protein and fibre, while dark chocolate is energy-dense and contains sugar.","Na porci: Čokoláda (hořká) – 1 166 g CO₂e (třída D), Ořechy – 13 g (třída A). Nižší stopu má: Ořechy. Pro zdraví ořechy nabízejí nenasycené tuky, bílkoviny a vlákninu, zatímco hořká čokoláda je energeticky bohatá a obsahuje cukr."
-White bread roll,Bílé pečivo,🥖,Portion: 50 g. Baked goods made from refined white wheat flour.,Porce: 50 g (1 rohlík). Pečivo z bílé pšeničné mouky.,Wholegrain bread,Celozrnný chléb,🍞,Portion: 60 g. Bread made from wholegrain wheat and rye flour.,Porce: 60 g (2 krajíce). Chléb z celozrnné pšeničné a žitné mouky.,EQUAL,B,"Per portion: White bread roll – 79 g CO₂e (class A), Wholegrain bread – 94 g (class A). Both are in the same class, so the footprint counts as equal. For health, wholegrain bread keeps more fibre and minerals than white bread.","Na porci: Bílé pečivo – 79 g CO₂e (třída A), Celozrnný chléb – 94 g (třída A). Obě položky jsou ve stejné třídě, takže stopa se počítá jako stejná. Pro zdraví si celozrnný chléb zachovává více vlákniny a minerálů než bílé pečivo."
-Eggs,Vejce,🥚,Portion: 120 g. Animal food rich in protein and vitamin B12.,Porce: 120 g (2 vejce). Živočišná potravina bohatá na bílkoviny a vitamin B12.,"Legumes (dry lentils, beans)",Luštěniny (suché),🫘,Portion: 60 g. Dried lentils and beans: plant protein with fibre.,Porce: 60 g (≈ 150 g uvařených). Sušená čočka a fazole: rostlinné bílkoviny s vlákninou.,B,EQUAL,"Per portion: Eggs – 560 g CO₂e (class C), Legumes (dry lentils, beans) – 107 g (class A). Lower footprint: Legumes (dry lentils, beans). For health they are about equal: legumes add fibre, eggs add vitamin B12.","Na porci: Vejce – 560 g CO₂e (třída C), Luštěniny (suché) – 107 g (třída A). Nižší stopu má: Luštěniny (suché). Pro zdraví jsou zhruba stejné: luštěniny dodávají vlákninu, vejce vitamin B12."
-Farmed salmon,Ryby z chovu (losos),🐟,"Portion: 140 g. Fatty fish from fish farms, a source of omega-3 fats.","Porce: 140 g. Tučná ryba z chovu, zdroj omega-3 mastných kyselin.",Chicken,Kuřecí maso,🍗,"Portion: 125 g. Poultry: lean white meat, an animal source of protein.","Porce: 125 g. Drůbeží maso: libové bílé maso, živočišný zdroj bílkovin.",EQUAL,A,"Per portion: Farmed salmon – 1,908 g CO₂e (class D), Chicken – 1,234 g (class D). Both are in the same class, so the footprint counts as equal. For health, fish such as salmon provides omega-3 fatty acids, which chicken lacks.","Na porci: Ryby z chovu (losos) – 1 908 g CO₂e (třída D), Kuřecí maso – 1 234 g (třída D). Obě položky jsou ve stejné třídě, takže stopa se počítá jako stejná. Pro zdraví ryby jako losos dodávají omega-3 mastné kyseliny, které kuřecí maso neobsahuje."
-Sugary soda,Slazená limonáda,🥤,Portion: 330 ml. Sweetened soft drink in a can.,Porce: 330 ml (1 plechovka). Slazený nealkoholický nápoj v plechovce.,Tap water,Voda z kohoutku,💧,Portion: 250 ml. Drinking water straight from the tap.,Porce: 250 ml (1 sklenice). Pitná voda přímo z kohoutku.,EQUAL,B,"Per portion: Sugary soda – 99 g CO₂e (class A), Tap water – 0 g (class A). Both are in the same class, so the footprint counts as equal. The value for Sugary soda is an estimate. The value for Tap water is an estimate. For health, water has no sugar, while a can of soda is mostly sugar.","Na porci: Slazená limonáda – 99 g CO₂e (třída A), Voda z kohoutku – 0 g (třída A). Obě položky jsou ve stejné třídě, takže stopa se počítá jako stejná. Hodnota pro Slazená limonáda je odhad. Hodnota pro Voda z kohoutku je odhad. Pro zdraví voda neobsahuje cukr, zatímco plechovka limonády je většinou cukr."`;
+    const DEFAULT_CSV = `"name_a","name_a_cs","image_a","portion_a","portion_a_cs","text_a","text_a_cs","co2_a","name_b","name_b_cs","image_b","portion_b","portion_b_cs","text_b","text_b_cs","co2_b","sustainability","health","explanation","explanation_cs"
+"Beef","Hovězí maso","🥩","Portion: 125 g","Porce: 125 g","Red meat from cattle, an animal source of protein.","Červené maso ze skotu, živočišný zdroj bílkovin.","12435","Chicken","Kuřecí maso","🍗","Portion: 125 g","Porce: 125 g","Poultry: lean white meat, an animal source of protein.","Drůbež: libové bílé maso, živočišný zdroj bílkovin.","1234","B","B","Lower footprint: Chicken – cattle emit methane and need far more land. For health, experts link red meat to higher LDL cholesterol and heart disease and recommends only about 15 g of red meat a day (roughly one portion a week).","Nižší stopu má: Kuřecí maso – skot produkuje metan a potřebuje mnohem víc půdy. Pro zdraví: odborníci spojují červené maso s vyšším LDL cholesterolem a nemocemi srdce a doporučuje jen asi 15 g červeného masa denně (zhruba jednu porci týdně)."
+"Pork chop","Vepřová kotleta","🍖","Portion: 125 g","Porce: 125 g","Pork, the most eaten meat in Czechia.","Vepřové maso, v Česku nejjedenější maso.","1539","Chicken","Kuřecí maso","🍗","Portion: 125 g","Porce: 125 g","Poultry: lean white meat, an animal source of protein.","Drůbež: libové bílé maso, živočišný zdroj bílkovin.","1234","EQUAL","B","Both are in the same class, so the footprint counts as equal. For health, chicken wins: health experts count pork as red meat, like beef and lamb, and advises limiting it to about 15 g a day, while poultry is allowed about 30 g a day.","Obě jsou ve stejné třídě, takže stopa se počítá jako stejná. Pro zdraví vyhrává kuřecí: odborníci řadí vepřové mezi červená masa (jako hovězí a jehněčí) a doporučuje ho omezit na asi 15 g denně, u drůbeže asi 30 g denně."
+"Oat drink","Ovesný nápoj","🌾","Portion: 250 ml","Porce: 250 ml (1 hrnek)","Plant-based drink made from oats, a dairy alternative.","Rostlinný nápoj z ovsa, alternativa mléka.","225","Milk","Mléko","🥛","Portion: 250 ml","Porce: 250 ml (1 hrnek)","Dairy drink from cows, with calcium and protein.","Mléčný nápoj od krav, zdroj vápníku a bílkovin.","788","A","EQUAL","Lower footprint: Oat drink. For health they are about equal: a healthy, sustainable diet includes dairy (about 250 g a day, but anywhere from 0 to 500 g) and notes calcium can come from other foods. Pick oat drinks fortified with calcium and without added sugar.","Nižší stopu má: Ovesný nápoj. Pro zdraví jsou zhruba stejné: zdravá a udržitelná strava počítá s mléčnými výrobky (asi 250 g denně, ale klidně 0 až 500 g) a vápník lze získat i z jiných potravin. Vybírejte ovesný nápoj obohacený o vápník a bez přidaného cukru."
+"Tofu","Tofu","🟨","Portion: 100 g","Porce: 100 g (1/2 balení)","Plant protein made from soy curd.","Rostlinná bílkovina ze sójového tvarohu.","316","Cheese (Edam)","Sýr (eidam)","🧀","Portion: 30 g","Porce: 30 g (2 plátky)","Hard dairy product, rich in protein, fat and salt.","Tvrdý mléčný výrobek, bohatý na bílkoviny, tuk a sůl.","716","A","A","Lower footprint: Tofu, even though the portion is three times bigger. For health, tofu gives protein with less saturated fat and salt, and health experts note soy foods are linked to a lower risk of heart disease.","Nižší stopu má: Tofu, přestože je porce třikrát větší. Pro zdraví tofu dodává bílkoviny s méně nasycenými tuky a solí a odborníci uvádějí, že sójové potraviny souvisí s nižším rizikem nemocí srdce."
+"Butter","Máslo","🧈","Portion: 10 g","Porce: 10 g (na 1 krajíc)","Animal fat made from cream.","Živočišný tuk vyrobený ze smetany.","~120","Rapeseed oil","Řepkový olej","🌼","Portion: 10 g","Porce: 10 g (1 lžíce)","Plant oil pressed from rapeseed, a crop grown across Czechia.","Rostlinný olej z řepky, která roste po celém Česku.","38","EQUAL","B","Both are in the same class, so the footprint counts as equal, although butter's is about three times bigger. For health, rapeseed oil wins: a healthy, sustainable diet recommends unsaturated plant oils (about 40 g a day) and only about 5 g a day of butter, lard and similar fats.","Obě jsou ve stejné třídě, takže stopa se počítá jako stejná, i když máslo má asi třikrát vyšší. Pro zdraví vyhrává řepkový olej: zdravá a udržitelná strava doporučuje nenasycené rostlinné oleje (asi 40 g denně) a jen asi 5 g denně másla, sádla a podobných tuků."
+"Pearl barley (dry)","Kroupy (suché)","🌾","Portion: 75 g","Porce: 75 g","Peeled barley grain for soups and side dishes.","Loupaný ječmen do polévek a příloh.","89","Rice (dry)","Rýže (suchá)","🍚","Portion: 75 g","Porce: 75 g","Cereal grain grown in flooded fields, a starchy side dish.","Obilovina pěstovaná na zaplavených polích, škrobová příloha.","334","A","EQUAL","Lower footprint: Pearl barley – flooded rice fields release methane. For health they are about equal: both are starchy side dishes. Health experts recommend whole grains (such as brown rice or whole barley) instead of refined ones.","Nižší stopu mají: Kroupy – zaplavená rýžová pole uvolňují metan. Pro zdraví jsou zhruba stejné: obojí jsou škrobové přílohy. Odborníci doporučují místo rafinovaných obilovin celozrnné (např. natural rýži nebo celozrnný ječmen)."
+"White bread roll","Bílé pečivo","🥖","Portion: 50 g","Porce: 50 g (1 rohlík)","Baked goods made from refined white wheat flour.","Pečivo z bílé pšeničné mouky.","79","Wholegrain bread","Celozrnný chléb","🍞","Portion: 60 g","Porce: 60 g (2 krajíce)","Bread made from wholegrain wheat and rye flour.","Chléb z celozrnné pšeničné a žitné mouky.","94","EQUAL","B","Both are in the same class, so the footprint counts as equal. For health, wholegrain bread wins: health experts say whole grains should replace refined grains, as they keep more fibre and minerals.","Obě jsou ve stejné třídě, takže stopa se počítá jako stejná. Pro zdraví vyhrává celozrnný chléb: odborníci doporučují nahradit rafinované obiloviny celozrnnými, protože si zachovávají víc vlákniny a minerálů."
+"Apple","Jablko","🍎","Portion: 150 g","Porce: 150 g (1 jablko)","Fruit rich in fibre and vitamin C.","Ovoce s vlákninou a vitaminem C.","65","Banana","Banán","🍌","Portion: 120 g","Porce: 120 g (1 banán)","Tropical fruit rich in potassium.","Tropické ovoce bohaté na draslík.","103","EQUAL","EQUAL","Both are in the same class: bananas travel by ship, which adds surprisingly little. For health they are equal: both are fruit, and a healthy, sustainable diet recommends about 200 g of fruit a day.","Obě jsou ve stejné třídě: banány cestují lodí, což přidá překvapivě málo. Pro zdraví jsou stejné: obojí je ovoce a zdravá a udržitelná strava doporučuje asi 200 g ovoce denně."
+"Strawberries, flown in (winter)","Jahody – letecky (zima)","🍓","Portion: 80 g","Porce: 80 g (1 hrst)","Soft fruit, here out of season and flown in during winter.","Měkké ovoce, tady mimo sezónu a v zimě dovezené letecky.","1026","Apple","Jablko","🍎","Portion: 150 g","Porce: 150 g (1 jablko)","Fruit rich in fibre and vitamin C.","Ovoce s vlákninou a vitaminem C.","65","B","EQUAL","Lower footprint: Apple. Air freight is what makes the difference – strawberries in season are fine. For health they are equal: both are fruit rich in vitamins and fibre.","Nižší stopu má: Jablko. Rozdíl dělá letecká doprava – jahody v sezóně jsou v pořádku. Pro zdraví jsou stejné: obojí je ovoce bohaté na vitaminy a vlákninu."
+"Nuts","Ořechy","🥜","Portion: 30 g","Porce: 30 g (1 hrst)","Tree nuts: a snack rich in fats, protein and fibre.","Ořechy: svačina bohatá na tuky, bílkoviny a vlákninu.","13","Dark chocolate","Čokoláda (hořká)","🍫","Portion: 25 g","Porce: 25 g (4 čtverečky)","Sweet made from cocoa, with sugar and fat.","Sladkost z kakaa, obsahuje cukr a tuk.","1166","A","A","Lower footprint: Nuts. For health, nuts win: a healthy, sustainable diet recommends about 50 g of nuts a day for their unsaturated fats, protein and fibre, while chocolate adds sugar.","Nižší stopu mají: Ořechy. Pro zdraví vyhrávají ořechy: zdravá a udržitelná strava doporučuje asi 50 g ořechů denně kvůli nenasyceným tukům, bílkovinám a vláknině, zatímco čokoláda přidává cukr."
+"Eggs","Vejce","🥚","Portion: 120 g","Porce: 120 g (2 vejce)","Animal food rich in protein and vitamin B12.","Živočišná potravina bohatá na bílkoviny a vitamin B12.","560","Legumes (dry lentils, beans)","Luštěniny (suché)","🫘","Portion: 60 g","Porce: 60 g (≈ 150 g uvařených)","Dried lentils and beans: plant protein with fibre.","Sušená čočka a fazole: rostlinné bílkoviny s vlákninou.","107","B","B","Lower footprint: Legumes. For health, legumes win: health experts make legumes and nuts the main protein sources (about 75 g of legumes a day) and suggests only about 15 g of egg a day – roughly two eggs a week.","Nižší stopu mají: Luštěniny. Pro zdraví vyhrávají luštěniny: odborníci dělají z luštěnin a ořechů hlavní zdroj bílkovin (asi 75 g luštěnin denně) a vajec doporučuje jen asi 15 g denně – zhruba dvě vejce týdně."
+"Farmed salmon","Losos z chovu","🐟","Portion: 140 g","Porce: 140 g","Fatty fish from fish farms, a source of omega-3 fats.","Tučná ryba z chovu, zdroj omega-3 mastných kyselin.","1908","Chicken","Kuřecí maso","🍗","Portion: 125 g","Porce: 125 g","Poultry: lean white meat, an animal source of protein.","Drůbež: libové bílé maso, živočišný zdroj bílkovin.","1234","EQUAL","A","Both are in the same class, so the footprint counts as equal. For health, fish wins: oily fish such as salmon provides omega-3 fatty acids that chicken lacks. A healthy, sustainable diet includes about 30 g of fish a day.","Obě jsou ve stejné třídě, takže stopa se počítá jako stejná. Pro zdraví vyhrává ryba: tučné ryby jako losos dodávají omega-3 mastné kyseliny, které kuřecí nemá. Zdravá a udržitelná strava počítá asi s 30 g ryb denně."
+"Sugary soda","Slazená limonáda","🥤","Portion: 330 ml","Porce: 330 ml (1 plechovka)","Sweetened soft drink in a can.","Slazený nealko nápoj v plechovce.","~99","Tap water","Voda z kohoutku","💧","Portion: 250 ml","Porce: 250 ml (1 sklenice)","Drinking water straight from the tap.","Pitná voda přímo z kohoutku.","~0","EQUAL","B","Both are in the same class, so the footprint counts as equal. For health, water wins clearly: one can holds about 35 g of sugar, more than the recommended limit of 30 g a day, and health experts link sugary drinks to weight gain, type 2 diabetes and heart disease.","Obě jsou ve stejné třídě, takže stopa se počítá jako stejná. Pro zdraví jasně vyhrává voda: jedna plechovka obsahuje asi 35 g cukru, víc než doporučený limit 30 g denně, a odborníci spojují slazené nápoje s přibíráním, cukrovkou 2. typu a nemocemi srdce."
+"Potatoes","Brambory","🥔","Portion: 200 g","Porce: 200 g (3–4 brambory)","Starchy tuber, filling and low in fat.","Škrobová hlíza, zasytí a má málo tuku.","92","Frozen chips","Mražené hranolky","🍟","Portion: 150 g","Porce: 150 g","Processed food: cut potatoes pre-fried in oil and frozen.","Zpracované jídlo: krájené brambory předsmažené v oleji a zmražené.","~225","A","A","Lower footprint: Potatoes – processing, frying and the freezer chain add emissions. For health, potatoes win: health experts prefer whole, minimally processed foods, and chips add oil and salt.","Nižší stopu mají: Brambory – zpracování, smažení a mrazicí řetězec přidávají emise. Pro zdraví vyhrávají brambory: odborníci upřednostňují celé, minimálně zpracované potraviny a hranolky přidávají olej a sůl."
+"Potatoes","Brambory","🥔","Portion: 200 g","Porce: 200 g (3–4 brambory)","Starchy tuber grown locally, filling and low in fat.","Škrobová hlíza z místních polí, zasytí a má málo tuku.","92","Sweet potatoes","Batáty","🍠","Portion: 200 g","Porce: 200 g (1 batát)","Sweet orange tuber, in Czech shops mostly imported from overseas.","Sladká oranžová hlíza, v českých obchodech většinou dovezená ze zámoří.","~170","A","EQUAL","Lower footprint: Potatoes – they grow here, while sweet potatoes usually travel from the USA or Egypt. For health they are equal: a healthy, sustainable diet puts both in the same group of tubers and starchy roots (about 50 g a day); sweet potatoes add beta-carotene (vitamin A).","Nižší stopu mají: Brambory – rostou u nás, batáty většinou cestují z USA nebo Egypta. Pro zdraví jsou stejné: zdravá a udržitelná strava je řadí do stejné skupiny hlíz a škrobových kořenů (asi 50 g denně); batáty navíc dodají beta-karoten (vitamin A)."
+"Sausages (párky)","Párky","🌭","Portion: 100 g","Porce: 100 g (2 párky)","Processed meat product made mostly from pork.","Masný výrobek převážně z vepřového.","~900","Eggs","Vejce","🥚","Portion: 120 g","Porce: 120 g (2 vejce)","Animal food rich in protein and vitamin B12.","Živočišná potravina bohatá na bílkoviny a vitamin B12.","560","EQUAL","B","Both are in the same class, so the footprint counts as equal. For health, eggs win: processed meat is among the foods health experts most want reduced, while sausages also bring lots of salt and saturated fat.","Obě jsou ve stejné třídě, takže stopa se počítá jako stejná. Pro zdraví vyhrávají vejce: zpracované maso patří k tomu, co chtějí odborníci nejvíc omezit, a párky navíc obsahují hodně soli a nasycených tuků."
+"Orange juice","Pomerančový džus","🧃","Portion: 200 ml","Porce: 200 ml (1 sklenice)","100% juice pressed from oranges.","100% džus z pomerančů.","~140","Orange","Pomeranč","🍊","Portion: 150 g","Porce: 150 g (1 pomeranč)","Whole citrus fruit with vitamin C and fibre.","Celý citrusový plod s vitaminem C a vlákninou.","59","EQUAL","B","Both are in the same class, so the footprint counts as equal, although a glass of juice needs several oranges. For health, the whole orange wins: it keeps the fibre, while the sugar in juice counts as free sugar, which a healthy, sustainable diet limits to 30 g a day.","Obě jsou ve stejné třídě, takže stopa se počítá jako stejná, i když na sklenici džusu je potřeba několik pomerančů. Pro zdraví vyhrává celý pomeranč: zachovává si vlákninu, zatímco cukr v džusu je volný cukr, který zdravá a udržitelná strava omezuje na 30 g denně."
+"Coffee","Káva","☕","Portion: 1 cup (7 g of coffee)","Porce: 1 šálek (7 g kávy)","Drink brewed from roasted coffee beans, without milk or sugar.","Nápoj z pražených kávových zrn, bez mléka a cukru.","200","Tea","Čaj","🍵","Portion: 1 cup (2 g of tea)","Porce: 1 šálek (2 g čaje)","Drink brewed from tea leaves, without milk or sugar.","Nápoj z čajových lístků, bez mléka a cukru.","~20","B","EQUAL","Lower footprint: Tea – coffee farming has a high footprint per kilogram, partly through deforestation. For health they are about equal when drunk without sugar; adding milk and sugar changes both.","Nižší stopu má: Čaj – pěstování kávy má vysokou stopu na kilogram, mimo jiné kvůli odlesňování. Pro zdraví jsou bez cukru zhruba stejné; mléko a cukr mění obojí."
+"Hummus","Hummus","🫘","Portion: 30 g","Porce: 30 g (na 1 krajíc)","Spread made from chickpeas, sesame paste and oil.","Pomazánka z cizrny, sezamové pasty a oleje.","~60","Ham","Šunka","🥪","Portion: 30 g","Porce: 30 g (2 plátky)","Processed pork meat for sandwiches.","Zpracované vepřové maso na chleba.","369","A","A","Lower footprint: Hummus. For health, hummus wins: health experts name legumes such as chickpeas as key protein sources and recommends eating less red and processed meat like ham.","Nižší stopu má: Hummus. Pro zdraví vyhrává hummus: odborníci řadí luštěniny jako cizrnu mezi klíčové zdroje bílkovin a doporučuje jíst méně červeného a zpracovaného masa, jako je šunka."
+"Oat porridge","Ovesná kaše","🥣","Portion: 50 g of oats","Porce: 50 g ovesných vloček","Porridge cooked from whole oat flakes.","Kaše uvařená z celých ovesných vloček.","124","Sweetened cereals","Slazené cereálie","🌽","Portion: 40 g","Porce: 40 g (1 miska)","Crunchy breakfast cereals with added sugar.","Křupavé snídaňové cereálie s přidaným cukrem.","~100","EQUAL","A","Both are in the same class, so the footprint counts as equal. For health, porridge wins: oats are a whole grain, while sweetened cereals are ultra-processed foods with added sugar, which health experts say should be minimised.","Obě jsou ve stejné třídě, takže stopa se počítá jako stejná. Pro zdraví vyhrává kaše: oves je celozrnná obilovina, zatímco slazené cereálie jsou ultrazpracované potraviny s přidaným cukrem, které by se podle odborníků měly omezovat na minimum."
+"Minced pork","Mleté vepřové","🍖","Portion: 125 g","Porce: 125 g","Red meat from pigs, used for meatballs and sauces.","Červené maso z prasat, na karbanátky a omáčky.","1539","Minced beef","Mleté hovězí","🥩","Portion: 125 g","Porce: 125 g","Red meat from cattle, used for burgers and bolognese.","Červené maso ze skotu, na burgery a boloňskou omáčku.","12435","A","EQUAL","Lower footprint: Pork – beef has about eight times more, because cattle emit methane and need much more land. For health they are equal: health experts treat beef, pork and lamb as interchangeable red meat and recommends about 15 g a day in total.","Nižší stopu má: Vepřové – hovězí má asi osmkrát víc, protože skot produkuje metan a potřebuje mnohem víc půdy. Pro zdraví jsou stejné: odborníci považují hovězí, vepřové i jehněčí za zaměnitelné červené maso a doporučuje ho celkem asi 15 g denně."
+"Chickpeas (dry)","Cizrna (suchá)","🫘","Portion: 60 g","Porce: 60 g (≈ 150 g uvařené)","Legume with plant protein, fibre and iron.","Luštěnina s rostlinnými bílkovinami, vlákninou a železem.","107","Chicken","Kuřecí maso","🍗","Portion: 125 g","Porce: 125 g","Poultry: lean white meat, an animal source of protein.","Drůbež: libové bílé maso, živočišný zdroj bílkovin.","1234","A","A","Lower footprint: Chickpeas – more than ten times less than chicken. For health, chickpeas win: health experts make legumes a main protein source (about 75 g a day) and allows only about 30 g of poultry a day. Legumes also bring fibre, which meat lacks.","Nižší stopu má: Cizrna – víc než desetkrát méně než kuřecí. Pro zdraví vyhrává cizrna: odborníci dělají z luštěnin hlavní zdroj bílkovin (asi 75 g denně) a drůbeže doporučuje jen asi 30 g denně. Luštěniny navíc dodají vlákninu, kterou maso nemá."
+"Tomatoes, Czech summer","Rajčata – české léto","🍅","Portion: 100 g","Porce: 100 g (1 rajče)","Tomatoes grown outdoors in season.","Rajčata vypěstovaná venku v sezóně.","~50","Tomatoes, winter greenhouse","Rajčata – zimní skleník","🍅","Portion: 100 g","Porce: 100 g (1 rajče)","Tomatoes grown out of season in a heated greenhouse.","Rajčata vypěstovaná mimo sezónu ve vytápěném skleníku.","~350","A","EQUAL","Lower footprint: Summer tomatoes – heating a greenhouse in winter burns a lot of energy. Same food, very different footprint: choose vegetables in season. For health they are equal, and a healthy, sustainable diet recommends about 300 g of vegetables a day.","Nižší stopu mají: Letní rajčata – vytápění skleníku v zimě spotřebuje hodně energie. Stejná potravina, velmi rozdílná stopa: vybírejte zeleninu v sezóně. Pro zdraví jsou stejná a zdravá a udržitelná strava doporučuje asi 300 g zeleniny denně."
+"Rice (dry)","Rýže (suchá)","🍚","Portion: 75 g","Porce: 75 g","Cereal grain grown in flooded fields, a starchy side dish.","Obilovina pěstovaná na zaplavených polích, škrobová příloha.","334","Potatoes","Brambory","🥔","Portion: 200 g","Porce: 200 g (3–4 brambory)","Starchy tuber grown locally, filling and low in fat.","Škrobová hlíza z místních polí, zasytí a má málo tuku.","92","B","EQUAL","Lower footprint: Potatoes – flooded rice fields release methane, while potatoes grow here with little input. For health they are about equal: both are starchy side dishes. Health experts prefer whole grains, such as brown rice, to both white rice and potatoes.","Nižší stopu mají: Brambory – zaplavená rýžová pole uvolňují metan, brambory rostou u nás a nepotřebují toho moc. Pro zdraví jsou zhruba stejné: obojí jsou škrobové přílohy. Odborníci dávají přednost celozrnným obilovinám, např. natural rýži, před bílou rýží i bramborami."
+"Honey","Med","🍯","Portion: 10 g","Porce: 10 g (1 lžička)","Sweetener made by bees from flower nectar.","Sladidlo, které vyrábějí včely z nektaru.","~15","Sugar","Cukr","🍬","Portion: 10 g","Porce: 10 g (2 kostky)","White sugar from sugar beet or sugar cane.","Bílý cukr z cukrové řepy nebo třtiny.","32","EQUAL","EQUAL","Both are in the same class, so the footprint counts as equal. For health they are also equal: honey is not a healthier sugar. Both count as added or free sugar, which a healthy, sustainable diet limits to 30 g a day.","Obě jsou ve stejné třídě, takže stopa se počítá jako stejná. Pro zdraví jsou také stejné: med není zdravější cukr. Obojí se počítá jako přidaný nebo volný cukr, který zdravá a udržitelná strava omezuje na 30 g denně."
+"Plain yogurt","Bílý jogurt","🥛","Portion: 150 g","Porce: 150 g (1 kelímek)","Yogurt without added sugar.","Jogurt bez přidaného cukru.","~400","Fruit yogurt","Ovocný jogurt","🍓","Portion: 150 g","Porce: 150 g (1 kelímek)","Yogurt with fruit and added sugar.","Jogurt s ovocem a přidaným cukrem.","~430","EQUAL","A","Both are in the same class, so the footprint counts as equal – most of it comes from the milk. For health, plain yogurt wins: a cup of fruit yogurt often holds 10–15 g of added sugar, up to half of the recommended daily limit. Add fresh fruit to plain yogurt instead.","Obě jsou ve stejné třídě, takže stopa se počítá jako stejná – většinu tvoří mléko. Pro zdraví vyhrává bílý jogurt: kelímek ovocného často obsahuje 10–15 g přidaného cukru, až polovinu doporučeného denního limitu. Raději si do bílého jogurtu přidejte čerstvé ovoce."
+"Potato crisps","Brambůrky","🥔","Portion: 30 g","Porce: 30 g (1 hrst)","Thin potato slices fried in oil and salted.","Tenké plátky brambor smažené v oleji a solené.","~75","Popcorn","Popcorn","🍿","Portion: 30 g","Porce: 30 g (1 miska)","Popped whole-grain maize with a little oil.","Popnutá celozrnná kukuřice s trochou oleje.","~55","EQUAL","B","Both are in the same class, so the footprint counts as equal. For health, popcorn wins: it is a whole grain with fibre, while crisps are fried and salty. Homemade popcorn with little salt and butter is best; health experts advise keeping salt low.","Obě jsou ve stejné třídě, takže stopa se počítá jako stejná. Pro zdraví vyhrává popcorn: je to celozrnná obilovina s vlákninou, zatímco brambůrky jsou smažené a slané. Nejlepší je domácí popcorn s troškou soli a másla; odborníci doporučují šetřit se solí."
+"Peanut butter","Arašídové máslo","🥜","Portion: 20 g","Porce: 20 g (1 lžíce)","Spread made from ground roasted peanuts.","Pomazánka z mletých pražených arašídů.","65","Chocolate hazelnut spread","Čokoládová pomazánka s lískovými oříšky","🍫","Portion: 20 g","Porce: 20 g (1 lžíce)","Sweet spread made mostly of sugar and palm oil, with cocoa and some hazelnuts.","Sladká pomazánka hlavně z cukru a palmového oleje, s kakaem a trochou oříšků.","~90","EQUAL","A","Both are in the same class, so the footprint counts as equal. For health, peanut butter wins: it is mostly peanuts, which a healthy, sustainable diet counts with nuts (about 50 g a day). The chocolate spread is over half sugar and contains palm oil, which the diet limits to about 6 g a day.","Obě jsou ve stejné třídě, takže stopa se počítá jako stejná. Pro zdraví vyhrává arašídové máslo: je to hlavně arašídy, které zdravá a udržitelná strava počítá mezi ořechy (asi 50 g denně). Čokoládová pomazánka je z víc než poloviny cukr a obsahuje palmový olej, který strava omezuje na asi 6 g denně."
+"Hot chocolate","Horká čokoláda","☕","Portion: 250 ml","Porce: 250 ml (1 hrnek)","Cocoa drink made with milk and sugar.","Kakaový nápoj s mlékem a cukrem.","~900","Tea","Čaj","🍵","Portion: 1 cup (2 g of tea)","Porce: 1 šálek (2 g čaje)","Drink brewed from tea leaves, without milk or sugar.","Nápoj z čajových lístků, bez mléka a cukru.","~20","B","B","Lower footprint: Tea – the milk and cocoa in hot chocolate add a lot. For health, tea without sugar wins: one cup of hot chocolate can hold around 20 g of sugar, two thirds of the recommended daily limit of 30 g.","Nižší stopu má: Čaj – mléko a kakao v horké čokoládě přidají hodně. Pro zdraví vyhrává neslazený čaj: hrnek horké čokolády může obsahovat kolem 20 g cukru, dvě třetiny doporučeného denního limitu 30 g."
+"Green beans, flown in (winter)","Fazolky – letecky (zima)","🫛","Portion: 100 g","Porce: 100 g","Fresh green beans flown in from Africa during winter.","Čerstvé zelené fazolky dovezené v zimě letecky z Afriky.","~900","Frozen peas","Mražený hrášek","🟢","Portion: 100 g","Porce: 100 g","Peas frozen right after harvest, available all year.","Hrášek zmražený hned po sklizni, k dostání celý rok.","~120","B","EQUAL","Lower footprint: Frozen peas – air freight makes fresh out-of-season vegetables many times worse, while freezing adds only a little. For health they are equal: frozen vegetables keep their vitamins well and count toward the recommended amount of about 300 g of vegetables a day.","Nižší stopu má: Mražený hrášek – letecká doprava dělá z čerstvé zeleniny mimo sezónu mnohonásobně horší volbu, mražení přidá jen málo. Pro zdraví jsou stejné: mražená zelenina si dobře drží vitaminy a počítá se do doporučeného množství asi 300 g zeleniny denně."`;
 
     /* =====================================================================
        4. TEXTS & SETTINGS – all visible UI text lives here (EN + CZ)
@@ -463,19 +727,21 @@ Sugary soda,Slazená limonáda,🥤,Portion: 330 ml. Sweetened soft drink in a c
         title: "Planetary Food Duel", subtitle: "Different foods. <b>Different impacts.</b> Pick the winner of each pair.",
         pair: "Pair", mistakes: "Mistakes", hint: "Choose left, equal or right in both rows, then press Check.",
         planet: "Better for the planet", health: "Better for health",
+        perPortion: "per portion", estimate: "estimate", lowerFootprint: "Lower footprint",
         check: "Check", gotit: "Got it", next: "Next pair", again: "Start again",
         perfect: "Perfect! 🎉", half: "Half right 👍", none: "Not this time 😅",
         done: "Done! 🎉", score: "You scored", loader: "Use your own database (CSV):",
-        source: "Carbon footprints: Our World in Data, Poore & Nemecek (2018), global averages; items marked as estimates are not in that database. Health answers are based on general dietary guidance."
+        source: "Carbon footprints: Our World in Data, Poore & Nemecek (2018), global averages; items marked as estimates are not in that database. Health answers: EAT-Lancet Commission on healthy, sustainable, and just food systems (Lancet, 2025)."
       },
       cs: {
         title: "Planetární potravinový souboj", subtitle: "Různé potraviny. <b>Různé dopady.</b> Vyber vítěze každého páru.",
         pair: "Dvojice", mistakes: "Chyby", hint: "V obou řádcích vyber vlevo, stejné nebo vpravo a klikni na Zkontrolovat.",
         planet: "Lepší pro planetu", health: "Lepší pro zdraví",
+        perPortion: "na porci", estimate: "odhad", lowerFootprint: "Nižší stopa",
         check: "Zkontrolovat", gotit: "Rozumím", next: "Další dvojice", again: "Začít znovu",
         perfect: "Perfektní! 🎉", half: "Půl na půl 👍", none: "Tentokrát ne 😅",
         done: "Hotovo! 🎉", score: "Získal(a) jsi", loader: "Vlastní databáze (CSV):",
-        source: "Uhlíkové stopy: Our World in Data, Poore & Nemecek (2018), celosvětové průměry; položky označené jako odhad v této databázi chybí. Odpovědi o zdraví vycházejí z obecných výživových doporučení."
+        source: "Uhlíkové stopy: Our World in Data, Poore & Nemecek (2018), celosvětové průměry; položky označené jako odhad v této databázi chybí. Odpovědi o zdraví: Komise EAT-Lancet pro zdravé, udržitelné a spravedlivé potravinové systémy (Lancet, 2025)."
       },
     };
     // rows of choice buttons: key = CSV column with the correct answer, labelKey = entry in TEXT
@@ -529,6 +795,7 @@ Sugary soda,Slazená limonáda,🥤,Portion: 330 ml. Sweetened soft drink in a c
     function startGame(csv) {
       pairs = parseCSV(csv).sort(() => Math.random() - 0.5);   // shuffle
       index = 0; score = 0; mistakes = 0;
+      document.querySelectorAll("[data-pair-count]").forEach(el => el.textContent = pairs.length);
       goToPair(0);
     }
     function goToPair(i) { index = i; guesses = {}; checked = false; showExplanation = false; render(); }
@@ -543,10 +810,14 @@ Sugary soda,Slazená limonáda,🥤,Portion: 330 ml. Sweetened soft drink in a c
 
     function foodCardHTML(p, side) {            // side = "a" or "b"
       const name = field(p, "name_" + side);
+      const portion = field(p, "portion_" + side) || "";
+      const text = field(p, "text_" + side) || "";
+      // before Check only the portion is shown; the description is revealed with the answer
       return `<section class="food">
     <div class="pic">${pictureHTML(p["image_" + side], name)}</div>
     <h2>${esc(name)}</h2>
-    <p>${esc(field(p, "text_" + side))}</p>
+    <p class="portion">${esc(portion)}</p>
+    ${checked && text ? `<p>${esc(text)}</p>` : ""}
   </section>`;
     }
 
@@ -589,13 +860,39 @@ Sugary soda,Slazená limonáda,🥤,Portion: 330 ml. Sweetened soft drink in a c
     function modalHTML(p) {
       const text = field(p, "explanation");
       if (!text) return "";                      // no explanation in the CSV -> no pop-up
+      const ratingA = footprint(p.co2_a), ratingB = footprint(p.co2_b);
       return `<div class="backdrop" id="backdrop">
-    <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal answer-modal" role="dialog" aria-modal="true">
       <h3>${feedbackText(p)}</h3>
-      <p>${esc(text)}</p>
+      ${ratingA && ratingB ? `<div class="ratings">
+        ${ratingHTML(p, "a", ratingA, p.sustainability === "A")}
+        ${ratingHTML(p, "b", ratingB, p.sustainability === "B")}
+      </div>` : ""}
+      <p class="answer-text">${esc(text)}</p>
       <button class="main-btn" id="closeModal">${t("gotit")}</button>
     </div>
   </div>`;
+    }
+
+    // "~170" -> { grams: 170, estimate: true, grade: "B" }
+    // classes: A ≤ 150 g, B ≤ 500 g, C ≤ 1000 g, D ≤ 5000 g, E above (g CO₂e per portion)
+    function footprint(value) {
+      if (!value) return null;
+      const grams = Number(String(value).replace("~", ""));
+      if (Number.isNaN(grams)) return null;
+      const grade = grams <= 150 ? "A" : grams <= 500 ? "B" : grams <= 1000 ? "C" : grams <= 5000 ? "D" : "E";
+      return { grams, grade, estimate: String(value).includes("~") };
+    }
+
+    function ratingHTML(p, side, r, winner) {
+      const grams = r.grams.toLocaleString(lang === "cs" ? "cs-CZ" : "en-US");
+      return `<div class="rating${winner ? " winner" : ""}">
+        <div class="rating-food">${pictureHTML(p["image_" + side], field(p, "name_" + side))} ${esc(field(p, "name_" + side))}</div>
+        <div class="grade grade-${r.grade}">${r.grade}</div>
+        <div class="rating-grams">${r.estimate ? "≈ " : ""}${grams} g CO₂e</div>
+        <div class="rating-note">${t("perPortion")}${r.estimate ? " · " + t("estimate") : ""}</div>
+        ${winner ? `<div class="rating-win">🌱 ${t("lowerFootprint")}</div>` : ""}
+      </div>`;
     }
 
     function renderEnd() {
